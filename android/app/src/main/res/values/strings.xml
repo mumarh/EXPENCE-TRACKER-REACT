@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Expence</string>
+    <string name="title_activity_main">Expence</string>
+    <string name="package_name">com.umar.expence</string>
+    <string name="custom_url_scheme">com.umar.expence</string>
+</resources>

@@ -422,7 +422,6 @@ const ExpenseForm = () => {
             {/* Table */}
             {/* Table view for big screens */}
             <div className="w-full md:max-w-2xl mx-auto flex justify-center">
-              {/* Table + Card combined */}
               {filteredData.length > 0 ? (
                 <>
                   {/* Big screen table */}
@@ -430,56 +429,42 @@ const ExpenseForm = () => {
                     <div
                       className={`w-full rounded-xl overflow-hidden border ${
                         darkMode
-                          ? "shadow-[0_0_25px_rgba(34,197,94,0.3)] border-green-400/30"
+                          ? "shadow-[0_0_25px_rgba(34,197,94,0.3)] border-green-400/30 text-white"
                           : "border-2 border-gray-400 shadow-[0_0_20px_rgba(0,0,0,0.3)]"
                       }`}
                     >
                       <table className="table-fixed w-full border-collapse backdrop-blur-lg bg-white/50 dark:bg-gray-800/50 rounded-xl text-sm md:text-base text-center">
-                        <thead
-                          className={`transition ${
-                            darkMode
-                              ? "bg-green-500/80 text-white"
-                              : "bg-gray-800/80 text-white"
-                          }`}
-                        >
-                          <tr>
-                            <th className="p-2 sm:p-3 w-10">#</th>
-                            <th className="p-2 sm:p-3">Amount</th>
-                            <th className="p-2 sm:p-3">Item</th>
-                            <th className="p-2 sm:p-3">Category</th>
-                            <th className="p-2 sm:p-3">Date</th>
-                            <th className="p-2 sm:p-3 w-28">Actions</th>
+                        <thead>
+                          <tr className="bg-green-400 dark:bg-green-600 text-white">
+                            <th className="p-2">Amount</th>
+                            <th className="p-2">Item</th>
+                            <th className="p-2">Category</th>
+                            <th className="p-2">Date</th>
+                            <th className="p-2">Actions</th>
                           </tr>
                         </thead>
                         <tbody>
                           {filteredData.map((item, index) => (
                             <tr
                               key={item.id}
-                              className={`transition ${
-                                darkMode
-                                  ? "bg-gray-700/40 hover:bg-gray-600/60 text-gray-100"
-                                  : index % 2 === 0
-                                  ? "bg-gray-100/70 hover:bg-gray-200/90 text-gray-900"
-                                  : "bg-gray-200/70 hover:bg-gray-300/90 text-gray-900"
-                              }`}
+                              className="border-b border-gray-300 dark:border-gray-600"
                             >
-                              <td className="p-2 sm:p-3">{index + 1}</td>
-                              <td className="p-2 sm:p-3">{item.amount}</td>
-                              <td className="p-2 sm:p-3">{item.item}</td>
-                              <td className="p-2 sm:p-3">{item.category}</td>
-                              <td className="p-2 sm:p-3">{item.date}</td>
-                              <td className="p-2 sm:p-3 flex items-center justify-center gap-2">
+                              <td className="p-2"> {item.amount}</td>
+                              <td className="p-2">{item.item}</td>
+                              <td className="p-2">{item.category}</td>
+                              <td className="p-2">{item.date}</td>
+                              <td className="p-2 flex justify-center gap-2">
                                 <button
                                   onClick={() => handleEdit(index)}
-                                  className="p-2 rounded-lg bg-blue-500/70 hover:bg-blue-600/90 text-white transition hover:scale-110 shadow-md flex items-center justify-center"
+                                  className="px-2 py-1 rounded bg-blue-500 text-white hover:bg-blue-600"
                                 >
-                                  <Pencil className="w-4 h-4" />
+                                  <Pencil size={16} />
                                 </button>
                                 <button
                                   onClick={() => handleDelete(index)}
-                                  className="p-2 rounded-lg bg-red-500/70 hover:bg-red-600/90 text-white transition hover:scale-110 shadow-md flex items-center justify-center"
+                                  className="px-2 py-1 rounded bg-red-500 text-white hover:bg-red-600"
                                 >
-                                  <Trash2 className="w-4 h-4" />
+                                  <Trash2 size={16} />
                                 </button>
                               </td>
                             </tr>
@@ -500,26 +485,36 @@ const ExpenseForm = () => {
                             : "bg-white/50 border-gray-400 text-gray-900"
                         }`}
                       >
-                        <div className="flex justify-between items-center">
-                          <h4 className="font-semibold">{item.item}</h4>
-                          <div className="flex gap-2">
-                            <button
-                              onClick={() => handleEdit(index)}
-                              className="p-1 rounded-lg bg-blue-500/70 hover:bg-blue-600/90 text-white transition"
-                            >
-                              <Pencil className="w-4 h-4" />
-                            </button>
-                            <button
-                              onClick={() => handleDelete(index)}
-                              className="p-1 rounded-lg bg-red-500/70 hover:bg-red-600/90 text-white transition"
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </button>
-                          </div>
+                        <div className="flex justify-between">
+                          <span className="font-semibold">Amount:</span>
+                          <span> {item.amount}</span>
                         </div>
-                        <p>Amount: {item.amount}</p>
-                        <p>Category: {item.category}</p>
-                        <p>Date: {item.date}</p>
+                        <div className="flex justify-between">
+                          <span className="font-semibold">Item:</span>
+                          <span>{item.item}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="font-semibold">Category:</span>
+                          <span>{item.category}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="font-semibold">Date:</span>
+                          <span>{item.date}</span>
+                        </div>
+                        <div className="flex justify-end gap-2 mt-2">
+                          <button
+                            onClick={() => handleEdit(index)}
+                            className="px-2 py-1 rounded bg-blue-500 text-white hover:bg-blue-600"
+                          >
+                            <Pencil size={16} />
+                          </button>
+                          <button
+                            onClick={() => handleDelete(index)}
+                            className="px-2 py-1 rounded bg-red-500 text-white hover:bg-red-600"
+                          >
+                            <Trash2 size={16} />
+                          </button>
+                        </div>
                       </div>
                     ))}
                   </div>
